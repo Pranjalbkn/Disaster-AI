@@ -1,4 +1,4 @@
-import { AlertTriangle, Compass, Droplets, Flame, LocateFixed, Waves, Zap } from 'lucide-react'
+import { AlertTriangle, Compass, Droplets, Flame, LocateFixed, MapPinned, Route, Waves, Zap } from 'lucide-react'
 
 function LocationPanel({ location, setLocation, compact = false }) {
   return (
@@ -72,6 +72,16 @@ function ChoiceCard({ icon, title, description, label, onOpen, onLive, loading }
   )
 }
 
+function SignalTile({ title, value, detail }) {
+  return (
+    <article className="signal-tile">
+      <span>{title}</span>
+      <strong>{value}</strong>
+      <p>{detail}</p>
+    </article>
+  )
+}
+
 export function HomePage({
   location,
   setLocation,
@@ -86,55 +96,65 @@ export function HomePage({
 }) {
   return (
     <section className="home-layout">
-      <div className="home-scroll-stage">
-        <div className="hero-stage">
-          <div className="hero-copy">
-            <p className="eyebrow">India live hazard dashboard</p>
-            <h1>Regional risk intelligence in one live view.</h1>
+      <div className="home-shell">
+        <section className="hero-command">
+          <div className="hero-copy hero-copy-left">
+            <p className="eyebrow">RiskRadar Command Center</p>
+            <h1>Scan regional risk, lock a location, and launch response views from one surface.</h1>
             <p className="hero-text">
-              Pick a location, choose a hazard model, and see risk signals with map-based guidance in seconds.
+              This dashboard combines location targeting, hazard analysis, and route guidance into one operational home screen built for quick decisions.
             </p>
             <div className="hero-actions">
               <button type="button" onClick={onUseLocation} disabled={loading}>
                 <LocateFixed size={18} />
-                Use My Location
+                Sync My Location
               </button>
               <button className="secondary" type="button" onClick={onOpenFlood} disabled={loading}>
                 <Waves size={18} />
-                Flood Analysis
-              </button>
-              <button className="secondary" type="button" onClick={onOpenEarthquake} disabled={loading}>
-                <AlertTriangle size={18} />
-                Earthquake Analysis
-              </button>
-              <button className="secondary" type="button" onClick={onOpenWildfire} disabled={loading}>
-                <Flame size={18} />
-                Wildfire Analysis
+                Open Flood View
               </button>
             </div>
             <section className="signal-strip">
-              <div>
-                <strong>Live GPS</strong>
-                <span>Browser location supported</span>
-              </div>
-              <div>
-                <strong>3 Models</strong>
-                <span>Flood, earthquake, wildfire</span>
-              </div>
-              <div>
-                <strong>Map Risk</strong>
-                <span>Low, moderate, high zones</span>
-              </div>
+              <SignalTile title="Coverage" value="3 hazard models" detail="Flood, earthquake, wildfire" />
+              <SignalTile title="Input mode" value="GPS + manual" detail="Switch between live and typed coordinates" />
+              <SignalTile title="Output" value="Risk + route" detail="Zones, scores, and safer exit guidance" />
             </section>
           </div>
-        </div>
 
-        <div className="home-reveal-grid">
+          <aside className="hero-ops-card">
+            <div className="ops-heading">
+              <div>
+                <p className="eyebrow">Field Setup</p>
+                <h2>Target Selection</h2>
+              </div>
+              <span className="ops-status">{loading ? 'Running' : 'Standby'}</span>
+            </div>
+            <LocationPanel location={location} setLocation={setLocation} />
+            <div className="ops-actions">
+              <button className="secondary" type="button" onClick={onOpenEarthquake} disabled={loading}>
+                <AlertTriangle size={18} />
+                Seismic View
+              </button>
+              <button className="secondary" type="button" onClick={onOpenWildfire} disabled={loading}>
+                <Flame size={18} />
+                Fire View
+              </button>
+            </div>
+            <div className="ops-footnote">
+              <span><MapPinned size={16} /> Coordinates stay shared across all hazard views.</span>
+              <span><Route size={16} /> High-risk results can request a safer route automatically.</span>
+            </div>
+          </aside>
+        </section>
+
+        <section className="home-hazard-section">
           <div className="home-section-heading">
-            <p className="eyebrow">Mission Control</p>
-            <h2>Choose a model and update the target area.</h2>
+            <div>
+              <p className="eyebrow">Hazard Modules</p>
+              <h2>Choose the analysis lane that matches the incident.</h2>
+            </div>
+            <p className="section-note">Each module keeps the same location context and switches the backend model underneath.</p>
           </div>
-          <LocationPanel location={location} setLocation={setLocation} />
 
           <section className="choice-grid">
             <ChoiceCard
@@ -165,7 +185,7 @@ export function HomePage({
               loading={loading}
             />
           </section>
-        </div>
+        </section>
       </div>
     </section>
   )

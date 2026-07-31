@@ -61,7 +61,7 @@ export function Header({ page, onNavigate, message, hotspots, onSelectHotspot, t
     <header className={`site-header ${page === 'home' ? 'home-header' : 'inner-header'} ${scrolled ? 'scrolled' : ''}`}>
       <button className="brand-button" type="button" onClick={() => onNavigate('home')}>
         <ShieldCheck size={24} />
-        <span>Disaster AI</span>
+        <span>RiskRadar</span>
       </button>
       <div className="header-center">
         <nav className="nav-pill">
@@ -95,7 +95,7 @@ export function Header({ page, onNavigate, message, hotspots, onSelectHotspot, t
 export function Footer() {
   return (
     <footer className="site-footer">
-      <span>Disaster AI</span>
+      <span>RiskRadar</span>
     </footer>
   )
 }
